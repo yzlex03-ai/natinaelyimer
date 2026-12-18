@@ -1,115 +1,69 @@
-import React, { useState } from 'react';
-import { Mail, ArrowUpRight, Copy, Check } from 'lucide-react';
-import { profileData } from '../data/profile';
-import { getActiveSocialDirectory } from '../data/portfolioLogic';
+import { useEffect, useRef, useState } from 'react';
+import { Check, Copy, Github, Linkedin } from 'lucide-react';
+import { copyAddress } from '../data/portfolioLogic';
+import { personal } from '../data/socialLinks';
+import { copy, profileData as me, type LocalProps } from '../data/profile';
 
-export const Contact: React.FC = () => {
-  const [copied, setCopied] = useState(false);
-  const activeLinks = getActiveSocialDirectory();
-
-  const handleCopyEmail = async () => {
-    setCopied(true);
+export function Contact({ lang }: LocalProps) {
+  const t = copy[lang];
+  const [result, setResult] = useState<'copied' | 'fallback' | null>(null);
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  async function copyEmail() {
+    clearTimeout(timer.current);
+    setResult(null);
     try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(profileData.contact.email);
-      }
+      setResult(await copyAddress(me.email, navigator.clipboard));
     } catch {
-      // Fallback handled by visual state
+      setResult('fallback');
     }
-    setTimeout(() => setCopied(false), 4000);
-  };
-
+    timer.current = window.setTimeout(() => setResult(null), 4000);
+  }
   return (
-    <section
-      id="contact"
-      aria-labelledby="contact-heading"
-      className="py-24 md:py-32 border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)]/40"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Left Column: Direct Call to Action */}
-          <div className="lg:col-span-7 space-y-6">
-            <p className="font-mono text-xs tracking-wider text-[var(--accent-gold)]">
-              {profileData.contact.sectionLabel}
-            </p>
-
-            <h2
-              id="contact-heading"
-              className="font-serif text-4xl sm:text-6xl tracking-tight text-[var(--text-primary)]"
-              style={{ textWrap: 'balance' }}
-            >
-              {profileData.contact.heading}
-            </h2>
-
-            <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed max-w-xl">
-              {profileData.contact.description}
-            </p>
-
-            {/* Working Mailto & Copy Email Buttons */}
-            <div className="pt-2 flex flex-wrap items-center gap-4">
-              <a
-                href={`mailto:${profileData.contact.email}?subject=Hello%20Natinael%20%E2%80%94%20Collaboration%20%2F%20Inquiry`}
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg text-sm font-semibold bg-[var(--text-primary)] text-[var(--bg-primary)] hover:opacity-90 transition-opacity whitespace-nowrap shrink-0"
-              >
-                <Mail className="w-4 h-4" aria-hidden="true" />
-                <span>Email {profileData.contact.email}</span>
+    <section id="contact" className="contact" aria-labelledby="contact-heading">
+      <div className="wrap">
+        <div className="contact-grid">
+          <div>
+            <p className="eyebrow">{t.sections.contact}</p>
+            <h2 id="contact-heading">{t.invitation}</h2>
+          </div>
+          <div className="contact-body">
+            <p>{t.contactText}</p>
+            <p className="privacy">{t.privacy}</p>
+            <div className="contact-row">
+              <a href={'mailto:' + me.email} className="email">
+                {me.email}
               </a>
-
               <button
                 type="button"
-                onClick={handleCopyEmail}
-                aria-live="polite"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg text-sm font-mono border border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:border-[var(--accent-gold)] transition-colors whitespace-nowrap shrink-0"
+                className="icon-button copy-email"
+                aria-label={t.copy}
+                title={t.copy}
+                onClick={copyEmail}
               >
-                {copied ? (
-                  <>
-                    <Check className="w-4 h-4 text-[var(--accent-emerald)]" aria-hidden="true" />
-                    <span className="text-[var(--accent-emerald)]">
-                      Copied {profileData.contact.email}
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-4 h-4 text-[var(--accent-gold)]" aria-hidden="true" />
-                    <span>Copy Email</span>
-                  </>
-                )}
+                {result === 'copied' ? <Check size={19} /> : <Copy size={18} />}
               </button>
             </div>
-          </div>
-
-          {/* Right Column: Verified Channels Directory (Single-Elevation Container with Hairline Dividers) */}
-          <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] divide-y divide-[var(--border-subtle)] overflow-hidden">
-              {activeLinks.map((item) => {
-                const isExternal = item.url.startsWith('http');
-                return (
-                  <a
-                    key={item.id}
-                    href={item.url}
-                    target={isExternal ? '_blank' : undefined}
-                    rel={isExternal ? 'noopener noreferrer' : undefined}
-                    className="group flex items-center justify-between p-5 hover:bg-[var(--bg-primary)]/50 transition-colors"
-                  >
-                    <div>
-                      <span className="block text-sm font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-emerald)] transition-colors">
-                        {item.label}
-                      </span>
-                      <span className="block font-mono text-xs text-[var(--text-secondary)] mt-0.5">
-                        {item.handle} · {item.description}
-                      </span>
-                    </div>
-                    <ArrowUpRight
-                      className="w-4 h-4 text-[var(--text-secondary)] group-hover:text-[var(--accent-gold)] transition-colors shrink-0 ml-4"
-                      aria-hidden="true"
-                    />
+            <p role="status" className="copy-result">
+              {result && t[result]}
+            </p>
+            <ul aria-label={t.personal} className="flex flex-wrap gap-x-7">
+              {personal.map((s) => (
+                <li key={s.href}>
+                  <a className="line-link" href={s.href}>
+                    {s.name === 'LinkedIn' ? (
+                      <Linkedin size={18} aria-hidden="true" />
+                    ) : (
+                      <Github size={18} aria-hidden="true" />
+                    )}
+                    {s.name}
                   </a>
-                );
-              })}
-            </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
     </section>
   );
-};
+}

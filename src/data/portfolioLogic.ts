@@ -1,41 +1,30 @@
-import { InsightPost, verifiedInsights } from './experience';
-import { WorkspacePreviewTab, featuredProjects } from './projects';
-import { SocialLinkItem, getEnabledSocialLinks, socialLinks } from './socialLinks';
-
 export type PortfolioTheme = 'dark' | 'light';
+export const themeKey = 'ny-portfolio-theme';
+export const sectionIds = ['home', 'projects', 'about', 'skills', 'insights', 'contact'] as const;
+export type SectionId = (typeof sectionIds)[number];
 
-export function resolveInitialTheme(savedValue: string | null | undefined): PortfolioTheme {
-  if (savedValue === 'light' || savedValue === 'dark') {
-    return savedValue;
-  }
-  return 'dark';
+export function resolveInitialTheme(value?: string | null): PortfolioTheme {
+  return value === 'light' ? 'light' : 'dark';
 }
 
 export function getNextTheme(current: PortfolioTheme): PortfolioTheme {
   return current === 'dark' ? 'light' : 'dark';
 }
 
-export function filterInsightsByTopic(
-  topic: string,
-  posts: InsightPost[] = verifiedInsights
-): InsightPost[] {
-  if (!topic || topic === 'All') {
-    return posts;
+export function activeSection(tops: number[], offset: number, atEnd: boolean): SectionId {
+  if (atEnd) return 'contact';
+  for (let i = sectionIds.length - 1; i >= 0; i--) {
+    if (tops[i] <= offset) return sectionIds[i];
   }
-  return posts.filter(
-    (post) => post.category === topic || post.tags.includes(topic)
-  );
+  return 'home';
 }
 
-export function selectWorkspacePreviewTab(
-  tabId: string,
-  tabs: WorkspacePreviewTab[] = featuredProjects[0].previewTabs
-): WorkspacePreviewTab {
-  return tabs.find((tab) => tab.id === tabId) ?? tabs[0];
-}
-
-export function getActiveSocialDirectory(
-  items: SocialLinkItem[] = socialLinks
-): SocialLinkItem[] {
-  return getEnabledSocialLinks(items);
+export async function copyAddress(address: string, clipboard?: Pick<Clipboard, 'writeText'>) {
+  if (!clipboard) return 'fallback';
+  try {
+    await clipboard.writeText(address);
+    return 'copied';
+  } catch {
+    return 'fallback';
+  }
 }

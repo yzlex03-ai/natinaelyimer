@@ -1,186 +1,183 @@
-export interface ProfileConfig {
-  name: string;
-  monogram: string;
-  domain: string;
-  canonicalUrl: string;
-  location: string;
-  email: string;
-  /**
-   * Set `avatarUrl` to a genuine photograph path (e.g., "/images/natinael-yimer.jpg")
-   * when available. While `null`, the site renders a bespoke architectural NY monogram
-   * portrait rather than using any fictional or AI-generated human face.
-   */
-  avatarUrl: string | null;
-  avatarAlt: string;
-  academic: {
-    degree: string;
-    institution: string;
-    currentStatusLabel: string; // Easily editable without hardcoding a specific year of study
-    period: string;
-    location: string;
-  };
-  hero: {
-    eyebrow: string;
-    title: string;
-    headline: string;
-    description: string;
-    identityLine: string;
-    primaryCta: {
-      label: string;
-      href: string;
-    };
-    secondaryCta: {
-      label: string;
-      href: string;
-    };
-  };
-  about: {
-    sectionLabel: string;
-    heading: string;
-    paragraphs: string[];
-    corePillars: {
-      label: string;
-      detail: string;
-    }[];
-  };
-  philosophy: {
-    sectionLabel: string;
-    heading: string;
-    quote: string;
-  };
-  currentFocus: {
-    sectionLabel: string;
-    heading: string;
-    subtitle: string;
-    items: {
-      id: string;
-      tag: string;
-      title: string;
-      description: string;
-      status: string;
-    }[];
-  };
-  contact: {
-    sectionLabel: string;
-    heading: string;
-    description: string;
-    email: string;
-    phone: string | null; // Hidden unless explicitly configured
-  };
-}
-
-export const profileData: ProfileConfig = {
+export type Language = 'en' | 'am';
+export const languages: Language[] = ['en', 'am'];
+export const profileData = {
   name: 'Natinael Yimer',
-  monogram: 'NY',
-  domain: 'natinaelyimer.com',
-  canonicalUrl: 'https://natinaelyimer.com',
-  location: 'Ethiopia',
+  canonicalUrl: 'https://natinaelyimer.com/',
   email: 'admin@yzlex.com',
-  avatarUrl: null,
-  avatarAlt: 'Natinael Yimer — Founder & CEO of YZlex',
+  portrait: '/media/photo/natinael-yimer-576.webp',
+  portraitSmall: '/media/photo/natinael-yimer-384.webp',
+  shareImage: '/media/photo/natinael-yimer-share.jpg',
+  squareImage: '/media/photo/natinael-yimer-square.webp',
+  clip: '/media/film/natinael-yimer-yzlex.mp4',
+  cover: '/media/film/natinael-yimer-yzlex-cover.webp',
+  loop: '/media/film/natinael-yimer-loop.mp4',
+  loopPoster: '/media/film/natinael-yimer-poster.webp',
+  eventImage: '/media/photo/ethio-robotics.webp',
+  cv: '/media/Natinael-Yimer-CV.pdf',
+  training: '/media/training/natinael-yimer-training.pdf',
+} as const;
 
-  academic: {
-    degree: 'Bachelor of Laws (LLB)',
-    institution: 'Wolaita Sodo University',
-    currentStatusLabel: 'LLB Student',
-    period: '2023–Present',
-    location: 'Wolaita Sodo, Ethiopia',
-  },
-
-  hero: {
-    eyebrow: 'ETHIOPIA | LAW × TECHNOLOGY × AI',
-    title: 'Natinael Yimer',
-    headline: 'Building at the intersection of law, AI, and technology.',
+export const copy = {
+  en: {
+    title: 'Natinael Yimer | YZlex founder and law student',
     description:
-      "I'm an Ethiopian law student, entrepreneur, and technology builder interested in transforming complex real-world challenges into practical digital solutions. As the founder of YZlex, I am working to make Ethiopian legal knowledge more accessible through artificial intelligence and technology.",
-    identityLine: 'Founder & CEO of YZlex | LLB Student | AI & LegalTech Builder',
-    primaryCta: {
-      label: 'Explore My Work',
-      href: '#projects',
+      'I’m Natinael Yimer, an Ethiopian law student and the founder of YZlex. View work on bilingual legal research, VisitGofa and software for Ethiopia.',
+    skip: 'Skip to content',
+    nav: 'Main navigation',
+    home: 'Home',
+    menu: 'Menu',
+    close: 'Close',
+    light: 'Switch to light mode',
+    dark: 'Switch to dark mode',
+    sections: {
+      projects: 'Work',
+      about: 'About',
+      skills: 'Skills',
+      insights: 'Writing',
+      contact: 'Contact',
     },
-    secondaryCta: {
-      label: "Let's Connect",
-      href: '#contact',
-    },
-  },
-
-  about: {
-    sectionLabel: '01. About Me',
-    heading: 'More than one discipline. One direction.',
-    paragraphs: [
-      "I'm Natinael Yimer, an Ethiopian law student and technology entrepreneur passionate about using innovation to solve practical challenges.",
-      'I study law at Wolaita Sodo University while exploring artificial intelligence, web development, cybersecurity, and digital innovation.',
-      'My journey into LegalTech started with an observation: finding and understanding important legal materials can be difficult and time-consuming. Instead of simply discussing the problem, I began building a solution.',
-      "That journey led to YZlex, an AI-powered legal technology platform designed around the realities of Ethiopia's legal system.",
-      'I believe the future belongs to people who can connect different fields, understand real problems, and turn ideas into useful products.',
-      'My interests extend beyond LegalTech into artificial intelligence, digital security, entrepreneurship, and technology that creates meaningful impact.',
+    role: 'Founder · Developer · Law student',
+    location: 'Ethiopia',
+    portraitAlt: 'Natinael Yimer in a dark suit, leaning forward with his hands clasped.',
+    introBefore: 'I’m building ',
+    introAfter:
+      ', a legal research platform that helps people find and read Ethiopian law in Amharic and English.',
+    work: 'View work',
+    cv: 'Download CV',
+    scroll: 'Scroll down',
+    pauseArt: 'Pause animation',
+    resumeArt: 'Play animation',
+    contact: 'Get in touch',
+    play: 'Watch intro',
+    clipTitle: 'An invitation to try YZlex',
+    clipInfo: 'I recorded this short invitation in Amharic and English.',
+    transcript: 'Transcript',
+    firstLine: 'You can try it at yzlex.com.',
+    secondLine: 'So, you can use YZlex AI.',
+    firstLanguage: 'Amharic, translated',
+    secondLanguage: 'English',
+    endCard: 'YZlex. Ethiopian law in Amharic and English. yzlex.com.',
+    streetNoise: 'Filmed outdoors. A short melody closes the video.',
+    ending: 'Closing text',
+    videoError: 'This browser can’t play the video.',
+    download: 'Open video file',
+    selected: 'Selected work',
+    follow: 'Follow YZlex',
+    about: 'Why I started building',
+    story: [
+      'My father is a judge. I saw how long it could take him to track down a single provision or court decision. When I started law school, I found myself doing the same thing.',
+      'A few words can change how I read a law. That’s why I build tools that let readers go straight from a search result to the passage that matters.',
     ],
-    corePillars: [
-      {
-        label: 'Flagship Venture',
-        detail: 'Founder & CEO of YZlex',
-      },
-      {
-        label: 'Legal Education',
-        detail: 'LLB Student, Wolaita Sodo University',
-      },
-      {
-        label: 'Leadership',
-        detail: 'FALAS Ethiopia Campus Ambassador',
-      },
-      {
-        label: 'Technical Focus',
-        detail: 'LegalTech · AI Systems · Web & Cybersecurity',
-      },
-    ],
+    study: 'Study & leadership',
+    focus: 'What I’m learning',
+    learning:
+      'I’m studying how people describe the same legal issue in Amharic and English, and how to protect documents shared with online tools.',
+    event: 'At Ethio Robotics',
+    eventAlt: 'Natinael Yimer beside the Ethio Robotics Education & Competition Center banner.',
+    film: 'On location',
+    playLoop: 'Play silent film',
+    pause: 'Pause film',
+    resume: 'Resume film',
+    showImage: 'Show photo',
+    training: 'Selected training',
+    trainingSheet: 'Training summary',
+    viewCourse: 'View certificate excerpt',
+    previous: 'Previous certificate',
+    next: 'Next certificate',
+    openExcerpt: 'Open image',
+    imageError: 'Image could not load.',
+    writing: 'Writing',
+    read: 'Read on LinkedIn',
+    invitation: 'Let’s talk.',
+    contactText:
+      'I welcome research collaborations, product feedback and invitations to speak about building technology for Ethiopian law.',
+    privacy: 'Please leave out names and private case details.',
+    copy: 'Copy email',
+    copied: 'Email copied',
+    fallback: 'Select the address to copy it.',
+    back: 'Back to top',
+    personal: 'Personal profiles',
+    shareAlt: 'Natinael Yimer, founder of YZlex and law student in Ethiopia.',
   },
-
-  philosophy: {
-    sectionLabel: '05. Journey & Philosophy',
-    heading: 'Learning the law. Exploring technology. Building solutions.',
-    quote:
-      'I believe technology should not simply make things faster. It should make important knowledge more accessible, systems more useful, and opportunities more achievable.',
-  },
-
-  currentFocus: {
-    sectionLabel: '07. Current Focus',
-    heading: "What I'm Working On",
-    subtitle:
-      'Active priorities across product development, technical exploration, and legal education.',
-    items: [
-      {
-        id: 'focus-yzlex',
-        tag: 'Product & LegalTech',
-        title: 'Advancing YZlex as a practical AI-powered Ethiopian LegalTech platform.',
-        description:
-          'Refining bilingual legal research workflows, Federal Supreme Court cassation indexing, and intelligent legal assistance tailored to Ethiopian proclamations and jurisprudence.',
-        status: 'Active Priority',
-      },
-      {
-        id: 'focus-ai-products',
-        tag: 'AI & Engineering',
-        title: 'Developing my understanding of AI, technology, and modern digital products.',
-        description:
-          'Building with modern web frameworks, semantic retrieval architectures, and applied artificial intelligence to create reliable, user-centered tools.',
-        status: 'Continuous Exploration',
-      },
-      {
-        id: 'focus-intersection',
-        tag: 'Law · Security · Innovation',
-        title: 'Connecting legal education, digital innovation, and cybersecurity.',
-        description:
-          'Studying Ethiopian substantive and procedural law while exploring how digital security, ethical hacking fundamentals, and technology policy shape trustworthy systems.',
-        status: 'Ongoing Study',
-      },
-    ],
-  },
-
-  contact: {
-    sectionLabel: '08. Contact',
-    heading: 'Have an idea worth building?',
+  am: {
+    title: 'Natinael Yimer | የYZlex መሥራች እና የሕግ ተማሪ',
     description:
-      "I'm always interested in meaningful conversations, technology collaborations, innovative ideas, and opportunities that create real value.",
-    email: 'admin@yzlex.com',
-    phone: null,
+      'የሕግ ተማሪና የYZlex መሥራች ነኝ። ስለ ኢትዮጵያ ሕግ ምርምር፣ ስለ VisitGofa እና ስለምሠራቸው የቴክኖሎጂ ሥራዎች ያንብቡ።',
+    skip: 'ወደ ዋናው ይዘት ይሂዱ',
+    nav: 'ዋና ምናሌ',
+    home: 'ዋና ገጽ',
+    menu: 'ምናሌ',
+    close: 'ዝጋ',
+    light: 'ወደ ብሩህ ገጽታ ቀይር',
+    dark: 'ወደ ጨለማ ገጽታ ቀይር',
+    sections: {
+      projects: 'ሥራዎቼ',
+      about: 'ስለ እኔ',
+      skills: 'ክህሎቶቼ',
+      insights: 'ጽሑፎቼ',
+      contact: 'ያግኙኝ',
+    },
+    role: 'መሥራች · ሶፍትዌር አበልጻጊ · የሕግ ተማሪ',
+    location: 'ኢትዮጵያ',
+    portraitAlt: 'Natinael Yimer ጥቁር ሱፍ ለብሶ እጆቹን አጣምሮ የተነሳው ፎቶ።',
+    introBefore: 'ሰዎች የኢትዮጵያን ሕግ በአማርኛና በእንግሊዝኛ መፈለግና ያገኙትን መልስ ከዋናው ምንጭ ጋር ማነጻጸር እንዲችሉ ',
+    introAfter: 'ን መሠረትኩ።',
+    work: 'ሥራዎቼ',
+    cv: 'ሲቪ ያውርዱ',
+    scroll: 'ወደ ታች',
+    pauseArt: 'እንቅስቃሴውን አቁም',
+    resumeArt: 'እንቅስቃሴውን ቀጥል',
+    contact: 'ያግኙኝ',
+    play: 'ቪዲዮ ይመልከቱ',
+    clipTitle: 'YZlexን ይሞክሩ',
+    clipInfo: 'ይህን አጭር የቪዲዮ መልዕክት በአማርኛና በእንግሊዝኛ ቀርጫለሁ።',
+    transcript: 'የቪዲዮው ጽሑፍ',
+    firstLine: 'yzlex.com ላይ ገብተው መጠቀም ይችላሉ።',
+    secondLine: 'ስለዚህ YZlex AIን መጠቀም ይችላሉ።',
+    firstLanguage: 'በአማርኛ',
+    secondLanguage: 'ከእንግሊዝኛ የተተረጎመ',
+    endCard: 'YZlex። የኢትዮጵያ ሕግ በአማርኛና በእንግሊዝኛ። yzlex.com',
+    streetNoise: 'ከቤት ውጭ የተቀረጸ። ቪዲዮው በአጭር ዜማ ይጠናቀቃል።',
+    ending: 'የመጨረሻው ጽሑፍ',
+    videoError: 'ቪዲዮውን ማጫወት አልተቻለም።',
+    download: 'ቪዲዮውን ይክፈቱ',
+    selected: 'ከሥራዎቼ መካከል',
+    follow: 'YZlexን ይከተሉ',
+    about: 'ሶፍትዌር መሥራት የጀመርኩት ለምንድን ነው?',
+    story: [
+      'አባቴ ዳኛ ነው። አንድን የሕግ ድንጋጌ ወይም የፍርድ ቤት ውሳኔ ፈልጎ ማግኘት ምን ያህል ጊዜ እንደሚወስድበት በቅርብ አይቻለሁ። ሕግ መማር ስጀምር ደግሞ ይኸው ችግር እኔንም ገጠመኝ።',
+      'ጥቂት ቃላት እንኳን የአንድን ድንጋጌ ትርጉም ሊቀይሩ ይችላሉ። ለዚህም ነው ሰዎች ከፍለጋ ውጤቱ በቀጥታ ወደ ዋናው ምንጭ መሄድ እንዲችሉ የሚያግዙ መሣሪያዎችን የምሠራው።',
+    ],
+    study: 'ትምህርትና ተሳትፎ',
+    focus: 'አሁን የምማረው',
+    learning:
+      'ሰዎች አንድን የሕግ ጉዳይ በአማርኛና በእንግሊዝኛ እንዴት እንደሚገልጹ እያጠናሁ ነው። በተጨማሪም በኢንተርኔት ላይ የምናጋራቸውን ሰነዶች እንዴት መጠበቅ እንደምንችል እማራለሁ።',
+    event: 'በኢትዮ ሮቦቲክስ',
+    eventAlt: 'Natinael Yimer ከኢትዮ ሮቦቲክስ የትምህርትና የውድድር ማዕከል ማስታወቂያ አጠገብ።',
+    film: 'በቪዲዮ ቀረጻ ወቅት',
+    playLoop: 'ድምፅ አልባ ቪዲዮ ይመልከቱ',
+    pause: 'ለአፍታ አቁም',
+    resume: 'ቀጥል',
+    showImage: 'ፎቶውን አሳይ',
+    training: 'የወሰድኳቸው ሥልጠናዎች',
+    trainingSheet: 'የሥልጠና ማጠቃለያ',
+    viewCourse: 'የምስክር ወረቀቱን ክፍል ይመልከቱ',
+    previous: 'የቀደመው ምስክር ወረቀት',
+    next: 'ቀጣዩ ምስክር ወረቀት',
+    openExcerpt: 'ምስሉን ይክፈቱ',
+    imageError: 'ምስሉን ማሳየት አልተቻለም።',
+    writing: 'ጽሑፎቼ',
+    read: 'በLinkedIn ላይ ያንብቡ',
+    invitation: 'እንወያይ።',
+    contactText:
+      'አንድን ሕግ ወይም የፍርድ ቤት ውሳኔ ለማግኘት ብዙ ሰዓት ፈጅቶብዎት ያውቃል? ልምድዎን ቢያካፍሉኝ ደስ ይለኛል። በምርምር ለመተባበር ወይም YZlexን ስለገነባንበት ሂደት እንድናገር ለመጋበዝም ሊጽፉልኝ ይችላሉ።',
+    privacy: 'እባክዎ የሰዎችን ስምና ምስጢራዊ የጉዳይ ዝርዝሮችን አይላኩ።',
+    copy: 'ኢሜይሉን ይቅዱ',
+    copied: 'ተቀድቷል',
+    fallback: 'አድራሻውን መርጠው ይቅዱ።',
+    back: 'ወደ ላይ ይመለሱ',
+    personal: 'የግል ገጾቼ',
+    shareAlt: 'Natinael Yimer፣ የYZlex መሥራችና የሕግ ተማሪ።',
   },
 };
+export type LocalProps = { lang: Language };

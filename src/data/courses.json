@@ -1,0 +1,30 @@
+[
+  {
+    "issuer": "TryHackMe",
+    "title": "Advent of Cyber 2025",
+    "date": "2025-12-27",
+    "detail": "Completed 24 cybersecurity challenges.",
+    "preview": "tryhackme-advent-of-cyber-2025.webp"
+  },
+  {
+    "issuer": "Cybrary",
+    "title": "Linux CLI Basics",
+    "date": "2025-12-08",
+    "detail": "1 hour of training in the Linux command line.",
+    "preview": "cybrary-linux-cli-basics.webp"
+  },
+  {
+    "issuer": "Cybrary",
+    "title": "Cybersecurity Basics",
+    "date": "2025-12-02",
+    "detail": "2 hours of training in cybersecurity fundamentals.",
+    "preview": "cybrary-cybersecurity-basics.webp"
+  },
+  {
+    "issuer": "Udemy",
+    "title": "Adobe Premiere Pro Advanced Video Editing Course",
+    "date": "2025-03-16",
+    "detail": "6.5 hours of training in video editing.",
+    "preview": "udemy-premiere-pro-advanced.webp"
+  }
+]
