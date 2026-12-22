@@ -9,7 +9,7 @@ for (const file of ['index.html', 'am/index.html']) {
   const ids = Array.from(page.matchAll(/\bid="([^"]+)"/g), (m) => m[1]);
   assert.equal(ids.length, new Set(ids).size, 'Duplicate id');
   assert.equal((page.match(/<h1\b/g) ?? []).length, 1);
-  assert.equal((page.match(/class="course"/g) ?? []).length, 4);
+  assert.equal((page.match(/class="course"/g) ?? []).length, 6);
   assert.doesNotMatch(
     page,
     /<video\b|<script[^>]*src="http/i,

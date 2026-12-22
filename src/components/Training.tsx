@@ -45,8 +45,8 @@ function Certificate({
         />
       )}
       <div className="pager">
-        <a className="line-link" href={course.preview} target="_blank" rel="noreferrer">
-          {t.openExcerpt}
+        <a className="line-link" href={course.url ?? course.preview} target="_blank" rel="noreferrer">
+          {course.url ? t.openCertificate : t.openExcerpt}
         </a>
         <button
           type="button"
@@ -67,6 +67,26 @@ function Certificate({
   );
 }
 
+function CourseInfo({ lang, course: c }: LocalProps & {
+  course: { issuer: string; title: string; date: string };
+}) {
+  return (
+    <>
+      <span className="issuer">{c.issuer}</span>
+      <span lang="en" className="course-name">
+        {c.title}
+      </span>
+      <time dateTime={c.date}>
+        {new Intl.DateTimeFormat(lang === 'am' ? 'am-ET-u-ca-gregory' : 'en-GB', {
+          month: 'short',
+          year: 'numeric',
+          timeZone: 'UTC',
+        }).format(new Date(c.date))}
+      </time>
+    </>
+  );
+}
+
 export function Training({ lang }: LocalProps) {
   const [selected, setSelected] = useState<number | null>(null);
   const t = copy[lang];
@@ -83,26 +103,20 @@ export function Training({ lang }: LocalProps) {
       <ul>
         {courses.map((c, i) => (
           <li key={c.preview}>
-            <button
-              type="button"
+            <a
+              href={c.url ?? c.preview}
               className="course"
-              onClick={() => setSelected(i)}
+              onClick={(event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                setSelected(i);
+              }}
               aria-haspopup="dialog"
             >
-              <span className="issuer">{c.issuer}</span>
-              <span lang="en" className="course-name">
-                {c.title}
-              </span>
-              <time dateTime={c.date}>
-                {new Intl.DateTimeFormat(lang === 'am' ? 'am-ET-u-ca-gregory' : 'en-GB', {
-                  month: 'short',
-                  year: 'numeric',
-                  timeZone: 'UTC',
-                }).format(new Date(c.date))}
-              </time>
+              <CourseInfo lang={lang} course={c} />
               <span className="sr-only">{t.viewCourse}</span>
               <Maximize2 size={17} aria-hidden="true" />
-            </button>
+            </a>
           </li>
         ))}
       </ul>

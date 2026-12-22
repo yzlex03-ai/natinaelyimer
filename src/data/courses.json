@@ -1,5 +1,21 @@
 [
   {
+    "issuer": "Udacity",
+    "title": "Global Chapters - Ethiopia - AI Fundamentals",
+    "date": "2026-12-22",
+    "detail": "Global Chapters Ethiopia Program",
+    "preview": "udacity-ethiopia.webp",
+    "url": "https://www.udacity.com/certificate/lp/5a172a42-3939-4532-8562-746530c96eef"
+  },
+  {
+    "issuer": "Udacity",
+    "title": "Artificial Intelligence Fundamentals",
+    "date": "2026-12-22",
+    "detail": "Nanodegree Program",
+    "preview": "udacity-ai.webp",
+    "url": "https://www.udacity.com/certificate/e/3c3ee3f1-f255-4cc2-9dd1-653f8bf9f756"
+  },
+  {
     "issuer": "TryHackMe",
     "title": "Advent of Cyber 2025",
     "date": "2025-12-27",

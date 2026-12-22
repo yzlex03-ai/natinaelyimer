@@ -68,7 +68,7 @@ test('published assets resolve, course previews are excerpts, no project require
   assert.ok(yzlex.url.en.startsWith('https://yzlex.com'));
   for (const asset of Object.values(profileData).filter((v) => v.startsWith('/media/')))
     assert.ok(existsSync('public' + asset), asset);
-  assert.equal(courses.length, 4);
+  assert.equal(courses.length, 6);
   for (const course of courses) {
     assert.match(course.preview, /^\/media\/training\/[a-z0-9-]+\.webp$/);
     assert.ok(existsSync('public' + course.preview));
