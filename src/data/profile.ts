@@ -89,6 +89,8 @@ export const copy = {
     imageError: 'Image could not load.',
     writing: 'Writing',
     read: 'Read on LinkedIn',
+    readHere: 'Read article',
+    originalLanguage: 'This article was written in Amharic.',
     invitation: 'Let’s talk.',
     contactText:
       'I welcome research collaborations, product feedback and invitations to speak about building technology for Ethiopian law.',
@@ -170,6 +172,8 @@ export const copy = {
     imageError: 'ምስሉን ማሳየት አልተቻለም።',
     writing: 'ጽሑፎቼ',
     read: 'በLinkedIn ላይ ያንብቡ',
+    readHere: 'ሙሉውን ያንብቡ',
+    originalLanguage: 'ይህ ጽሑፍ የተጻፈው በእንግሊዝኛ ነው።',
     invitation: 'እንወያይ።',
     contactText:
       'አንድን ሕግ ወይም የፍርድ ቤት ውሳኔ ለማግኘት ብዙ ሰዓት ፈጅቶብዎት ያውቃል? ልምድዎን ቢያካፍሉኝ ደስ ይለኛል። በምርምር ለመተባበር ወይም YZlexን ስለገነባንበት ሂደት እንድናገር ለመጋበዝም ሊጽፉልኝ ይችላሉ።',

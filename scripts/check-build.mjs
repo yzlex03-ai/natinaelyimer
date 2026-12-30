@@ -4,6 +4,13 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const root = 'dist';
+function checkLinks(page, ids) {
+  for (const [, href] of page.matchAll(/\b(?:href|src|srcSet)="([^"]+)"/gi)) {
+    if (href.startsWith('#')) assert.ok(ids.includes(href.slice(1)), href);
+    else if (href.startsWith('/')) assert.ok(existsSync(join(root, href.split('#')[0])), href);
+    else assert.match(href, /^(https:\/\/|mailto:)/);
+  }
+}
 for (const file of ['index.html', 'am/index.html']) {
   const page = readFileSync(join(root, file), 'utf8');
   const ids = Array.from(page.matchAll(/\bid="([^"]+)"/g), (m) => m[1]);
@@ -47,12 +54,21 @@ for (const file of ['index.html', 'am/index.html']) {
   ]) {
     assert.ok(ids.includes(id), 'Missing link destination ' + id);
   }
-  for (const [, href] of page.matchAll(/\b(?:href|src|srcSet)="([^"]+)"/gi)) {
-    if (href.startsWith('#')) assert.ok(ids.includes(href.slice(1)), href);
-    else if (href.startsWith('/')) assert.ok(existsSync(join(root, href)), href);
-    else assert.match(href, /^(https:\/\/|mailto:)/);
-  }
+  checkLinks(page, ids);
   console.log('Verified ' + file + ' with ' + ids.length + ' unique IDs');
+}
+for (const folder of ['writing', 'am/writing']) {
+  if (!existsSync(join(root, folder))) continue;
+  for (const slug of readdirSync(join(root, folder))) {
+    const page = readFileSync(join(root, folder, slug, 'index.html'), 'utf8');
+    const ids = Array.from(page.matchAll(/\bid="([^"]+)"/g), (m) => m[1]);
+    assert.equal(ids.length, new Set(ids).size, 'Duplicate id');
+    assert.equal((page.match(/<h1\b/g) ?? []).length, 1);
+    assert.match(page, /class="article-text" lang="(?:en|am)"><p>[^<]/);
+    assert.match(page, /rel="canonical" href="https:\/\/natinaelyimer\.com\/(?:am\/)?writing\//);
+    checkLinks(page, ids);
+    console.log('Verified ' + folder + '/' + slug);
+  }
 }
 for (const file of readdirSync(root, { recursive: true })) {
   const path = file.replaceAll('\\', '/');
