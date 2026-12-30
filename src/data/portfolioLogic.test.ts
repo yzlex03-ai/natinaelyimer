@@ -78,10 +78,13 @@ test('published assets resolve, course previews are excerpts, no project require
 
 test('English and Amharic editions contain all navigation, posts and case study content', () => {
   assert.deepEqual(Object.keys(copy.am).sort(), Object.keys(copy.en).sort());
+  assert.equal(gofa.am.text.length, gofa.en.text.length);
+  assert.equal(gofa.am.features.length, gofa.en.features.length);
   for (const lang of languages) {
     assert.equal(Object.keys(copy[lang].sections).length, 5);
     assert.ok(verifiedInsights.every((p) => p[lang].title && p[lang].summary));
-    assert.ok(yzlex[lang].text.length && gofa[lang].text);
+    assert.ok(yzlex[lang].text.length && gofa[lang].text.length);
+    assert.ok(existsSync('public' + gofa.map[lang]));
   }
 });
 
