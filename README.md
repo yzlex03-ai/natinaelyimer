@@ -29,7 +29,8 @@ The main page is at `/` and the Amharic edition is at `/am/`. The generated `dis
 | --- | --- |
 | `src/data/profile.ts` | Bilingual introduction, biography, contact and labels |
 | `src/data/projects.ts` | YZlex case study and VisitGofa |
-| `src/data/experience.ts` | Two published articles and translated course notes |
+| `src/data/articles.ts` | Article titles, summaries and full text. Each article gets a page at `/writing/<slug>/` and `/am/writing/<slug>/` once its `body` is filled in |
+| `src/data/experience.ts` | Translated course notes |
 | `src/data/socialLinks.ts` | Personal links and separate YZlex channels |
 | `src/data/courses.json` | Training titles, dates and preview filenames |
 | `src/index.css` | Typography, layouts, theme colors and motion preferences |

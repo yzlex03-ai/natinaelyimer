@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { activeSection, sectionIds, type SectionId } from '../data/portfolioLogic';
+import { articlePath, homePath, type Insight } from '../data/articles';
 import { copy, profileData, type LocalProps } from '../data/profile';
 import { ThemeToggle } from './ThemeToggle';
 
-export function Navbar({ lang }: LocalProps) {
+export function Navbar({ lang, article }: LocalProps & { article?: Insight }) {
   const t = copy[lang];
+  const home = article ? homePath(lang) : '';
   const [menu, setMenu] = useState(false);
   const [hash, setHash] = useState('');
-  const [active, setActive] = useState<SectionId>('home');
+  const [active, setActive] = useState<SectionId>(article ? 'insights' : 'home');
   const header = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
 
@@ -17,6 +19,7 @@ export function Navbar({ lang }: LocalProps) {
     let frame = 0;
     function measure() {
       frame = 0;
+      if (article) return;
       const offset = (header.current?.offsetHeight ?? 70) + 76;
       const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 3;
       setActive(
@@ -52,7 +55,7 @@ export function Navbar({ lang }: LocalProps) {
       window.removeEventListener('hashchange', trackHash);
       narrow.removeEventListener('change', resetMenu);
     };
-  }, []);
+  }, [article]);
 
   useEffect(() => {
     if (!menu) return;
@@ -81,7 +84,7 @@ export function Navbar({ lang }: LocalProps) {
       <div className="wrap header-bar">
         <a
           className="monogram"
-          href="#home"
+          href={home + '#home'}
           aria-label={profileData.name + ' · ' + t.home}
           aria-current={active === 'home' ? 'location' : undefined}
           onClick={() => setMenu(false)}
@@ -111,7 +114,7 @@ export function Navbar({ lang }: LocalProps) {
               id !== 'contact' && (
                 <a
                   key={id}
-                  href={'#' + id}
+                  href={home + '#' + id}
                   aria-current={active === id ? 'location' : undefined}
                   onClick={() => setMenu(false)}
                 >
@@ -125,13 +128,13 @@ export function Navbar({ lang }: LocalProps) {
             className="language"
             lang={next}
             hrefLang={next}
-            href={(next === 'am' ? '/am/' : '/') + hash}
+            href={(article ? articlePath(article, next) : homePath(next)) + hash}
           >
             {next === 'am' ? 'አማርኛ' : 'English'}
           </a>
           <ThemeToggle lang={lang} />
           <a
-            href="#contact"
+            href={home + '#contact'}
             className="contact-link"
             aria-current={active === 'contact' ? 'location' : undefined}
             onClick={() => setMenu(false)}

@@ -4,7 +4,7 @@ import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import App from '../App';
 import { languages, copy } from './profile';
-import { verifiedInsights } from './experience';
+import { articleBody, articleFromPath, verifiedInsights, type Insight } from './articles';
 import { company, personal } from './socialLinks';
 
 for (const lang of languages) {
@@ -37,3 +37,30 @@ for (const lang of languages) {
       assert.ok(page.includes(key), key);
   });
 }
+
+const sample: Insight = {
+  ...verifiedInsights[0],
+  body: { en: 'First line\nsecond line\n\nAnother paragraph' },
+};
+for (const lang of languages) {
+  test('article page renders in ' + lang + ' with working navigation', () => {
+    const page = renderToString(createElement(App, { lang, article: sample }));
+    const home = lang === 'am' ? '/am/' : '/';
+    const other = lang === 'am' ? '/' : '/am/';
+    assert.equal(page.match(/<h1\b/g)?.length, 1);
+    assert.ok(page.includes(sample[lang].title));
+    assert.ok(page.includes('<p>First line\nsecond line</p><p>Another paragraph</p>'));
+    assert.ok(page.includes('href="' + home + '#insights"'));
+    assert.ok(page.includes('href="' + other + 'writing/' + sample.slug + '/"'));
+    assert.ok(page.includes('class="article-text" lang="en"'));
+    assert.equal(page.includes(copy[lang].originalLanguage), lang === 'am');
+  });
+}
+test('articles resolve only when their text exists', () => {
+  const path = '/writing/' + sample.slug;
+  assert.equal(articleFromPath(path, [sample]), sample);
+  assert.equal(articleFromPath('/am' + path + '/', [sample]), sample);
+  assert.equal(articleFromPath('/', [sample]), undefined);
+  assert.equal(articleFromPath(path, [{ ...sample, body: {} }]), undefined);
+  assert.equal(articleBody({ ...sample, body: { en: ' ' } }, 'am'), null);
+});

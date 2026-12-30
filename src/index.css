@@ -1091,8 +1091,48 @@ button:disabled {
   margin: 0 0 1.5rem;
   max-width: 48ch;
 }
-.essays a {
+.essay-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
   margin-top: auto;
+}
+.article {
+  max-width: 48rem;
+}
+.article h1 {
+  font-size: clamp(2.5rem, 5.6vw, 4.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.05em;
+  margin: 2rem 0 1.4rem;
+}
+.article h1:lang(am) {
+  font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+  line-height: 1.35;
+  letter-spacing: 0;
+  font-weight: 700;
+}
+.byline,
+.article-note {
+  font-size: 0.9rem;
+  color: var(--soft);
+}
+.article-text {
+  margin: 2rem 0 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.article-text:lang(am) {
+  line-height: 1.95;
+}
+.article-text p {
+  white-space: pre-line;
+}
+.article-text p + p {
+  margin-top: 1.4rem;
 }
 /* Contact */
 .contact,
