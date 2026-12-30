@@ -38,7 +38,8 @@ function Terraces() {
 }
 export function Projects({ lang }: LocalProps) {
   const t = copy[lang],
-    project = yzlex[lang];
+    project = yzlex[lang],
+    guide = gofa[lang];
   return (
     <section id="projects" className="wrap page-section" aria-labelledby="projects-heading">
       <h2 className="section-heading" id="projects-heading">
@@ -87,16 +88,43 @@ export function Projects({ lang }: LocalProps) {
           </ul>
         </details>
       </article>
-      <article className="gofa">
-        <Terraces />
-        <div>
-          <p className="eyebrow">{gofa[lang].role}</p>
-          <h3>{gofa.name}</h3>
-          <p>{gofa[lang].text}</p>
-          <a href={gofa.url} className="line-link">
-            <Github size={17} />
-            {gofa[lang].action}
-          </a>
+      <article id="visitgofa">
+        <div className="gofa">
+          <Terraces />
+          <div>
+            <p className="eyebrow">{guide.role}</p>
+            <h3>{gofa.name}</h3>
+            {guide.text.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+            <a href={gofa.url} className="line-link">
+              <Github size={17} />
+              {guide.action}
+            </a>
+          </div>
+        </div>
+        <div className="gofa-build">
+          <figure>
+            <img
+              src={gofa.map[lang]}
+              alt={guide.mapAlt}
+              width={1300}
+              height={732}
+              loading="lazy"
+            />
+            <figcaption>{guide.caption}</figcaption>
+          </figure>
+          <div>
+            <h4 className="eyebrow">{guide.featuresTitle}</h4>
+            <dl>
+              {guide.features.map(([name, detail]) => (
+                <div key={name}>
+                  <dt>{name}</dt>
+                  <dd>{detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       </article>
     </section>

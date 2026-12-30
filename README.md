@@ -49,6 +49,8 @@ The five-step demo at `/#demo` follows a public research session from the homepa
 
 When YZlex changes, update the public screenshots in `public/media/demo/`, then check the relative marker locations and destination URLs in `src/data/tour.ts`. Keep captures signed out and omit personal records. The source document in this example is marked for review in YZlex.
 
+The VisitGofa map images (`VisitGofa-Map-EN.jpg` and `VisitGofa-Map-AM.jpg` in the same folder) are captures of the light map drawing on its `/map` page. Retake them, and recheck the guide count and features in `src/data/projects.ts`, when VisitGofa changes.
+
 Edit the skills in `src/data/skills.ts`, the education and role list in `src/components/About.tsx`, and replace the English CV at `public/media/Natinael-Yimer-CV.pdf` when roles or dates change. The two films load on demand. The introduction is a 10-second bilingual edit with noise reduction. The on-location clip is deliberately silent.
 
 Use `npm run check:build` after building both pages and before pushing to the production branch. The deployed artifact is `dist/`.
