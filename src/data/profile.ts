@@ -98,6 +98,9 @@ export const copy = {
     fallback: 'Select the address to copy it.',
     back: 'Back to top',
     personal: 'Personal profiles',
+    missing: 'Page not found',
+    missingText: 'This address doesn’t match a page here. The link may be old or mistyped.',
+    missingHome: 'Go to the home page',
     shareAlt: 'Natinael Yimer, founder of YZlex and law student in Ethiopia.',
   },
   am: {
@@ -179,6 +182,9 @@ export const copy = {
     fallback: 'አድራሻውን መርጠው ይቅዱ።',
     back: 'ወደ ላይ ይመለሱ',
     personal: 'የግል ገጾቼ',
+    missing: 'ገጹ አልተገኘም',
+    missingText: 'በዚህ አድራሻ የሚገኝ ገጽ የለም። ሊንኩ ያረጀ ወይም በስህተት የተጻፈ ሊሆን ይችላል።',
+    missingHome: 'ወደ ዋናው ገጽ ይሂዱ',
     shareAlt: 'Natinael Yimer፣ የYZlex መሥራችና የሕግ ተማሪ።',
   },
 };

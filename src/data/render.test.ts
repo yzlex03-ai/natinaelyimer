@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import App from '../App';
+import { NotFound } from '../components/NotFound';
 import { languages, copy } from './profile';
 import { verifiedInsights } from './experience';
 import { company, personal } from './socialLinks';
@@ -37,3 +38,13 @@ for (const lang of languages) {
       assert.ok(page.includes(key), key);
   });
 }
+
+test('not found page offers both languages without JavaScript', () => {
+  const page = renderToString(createElement(NotFound));
+  assert.equal(page.match(/<h1\b/g)?.length, 1);
+  for (const lang of languages) {
+    assert.ok(page.includes(copy[lang].missing));
+    assert.ok(page.includes(copy[lang].missingText));
+    assert.ok(page.includes('href="' + (lang === 'am' ? '/am/' : '/') + '"'));
+  }
+});

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { activeSection, sectionIds, type SectionId } from '../data/portfolioLogic';
 import { copy, profileData, type LocalProps } from '../data/profile';
+import { Monogram } from './Monogram';
 import { ThemeToggle } from './ThemeToggle';
 
 export function Navbar({ lang }: LocalProps) {
@@ -86,12 +87,7 @@ export function Navbar({ lang }: LocalProps) {
           aria-current={active === 'home' ? 'location' : undefined}
           onClick={() => setMenu(false)}
         >
-          <svg aria-hidden="true" viewBox="0 0 70 54" width="63" height="49">
-            <path
-              fill="currentColor"
-              d="M1 6h14l23 33V17l-5-8h-5V6h19v3h-4l9 14 9-14h-5V6h14v3h-4L54 28v17h6v3H38L12 13v32h6v3H1v-3h6V9H1zm41 17v22h4V29z"
-            />
-          </svg>
+          <Monogram />
         </a>
         <button
           ref={toggle}
