@@ -51,4 +51,4 @@ When YZlex changes, update the public screenshots in `public/media/demo/`, then 
 
 Edit the skills in `src/data/skills.ts`, the education and role list in `src/components/About.tsx`, and replace the English CV at `public/media/Natinael-Yimer-CV.pdf` when roles or dates change. The two films load on demand. The introduction is a 10-second bilingual edit with noise reduction. The on-location clip is deliberately silent.
 
-Use `npm run check:build` after building both pages and before pushing to the production branch. The deployed artifact is `dist/`.
+Use `npm run check:build` after building both pages and before pushing to the production branch. The deployed artifact is `dist/`. Vercel runs `lint`, `test`, `build` and `check:build` in that order on every deployment, and a failure in any of them stops the publish.
