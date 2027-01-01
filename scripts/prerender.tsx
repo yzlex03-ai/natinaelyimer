@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { renderToStaticMarkup, renderToString } from 'react-dom/server';
 import App from '../src/App';
+import { NotFound } from '../src/components/NotFound';
 import { languages, copy, profileData as me, type Language } from '../src/data/profile';
 import { personal, company } from '../src/data/socialLinks';
 import { yzlex } from '../src/data/projects';
@@ -87,3 +88,20 @@ for (const lang of languages) {
   writeFileSync(folder + '/index.html', page);
   console.log('Rendered ' + url(lang));
 }
+
+// Static hosts return this file, with a 404 status, for any address that has no page.
+const missing = shell
+  .replace(/<title>.*?<\/title>/, () =>
+    renderToStaticMarkup(
+      <>
+        <title>{copy.en.missing + ' · ' + copy.am.missing + ' | ' + me.name}</title>
+        <meta name="robots" content="noindex" />
+      </>,
+    ),
+  )
+  .replace(
+    '<div id="root"></div>',
+    () => '<div id="root">' + renderToString(<NotFound />) + '</div>',
+  );
+writeFileSync('dist/404.html', missing);
+console.log('Rendered 404.html');

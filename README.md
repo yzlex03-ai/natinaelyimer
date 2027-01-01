@@ -21,7 +21,7 @@ npm run check:build
 npm run preview
 ```
 
-The main page is at `/` and the Amharic edition is at `/am/`. The generated `dist/` folder can be served by a static web host with directory index support. Serve it at the root of the site. The release uses no application server, database, API keys or remote font requests.
+The main page is at `/` and the Amharic edition is at `/am/`. Any other address gets the bilingual page in `dist/404.html`, built from `src/components/NotFound.tsx`. The generated `dist/` folder can be served by a static web host with directory index support. Serve it at the root of the site. The release uses no application server, database, API keys or remote font requests.
 
 ## Content
 

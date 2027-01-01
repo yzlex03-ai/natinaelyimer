@@ -1984,3 +1984,51 @@ body:has(dialog[open]) {
 #demo {
   scroll-margin-top: 1rem;
 }
+/* Not found */
+#not-found {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+#not-found main {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  padding-block: var(--space);
+}
+#not-found .header-bar {
+  grid-template-columns: 1fr auto;
+}
+.missing-code {
+  font: italic 375 clamp(6rem, 17vw, 15rem) / 0.9 var(--font-serif);
+  letter-spacing: -0.06em;
+  color: var(--accent);
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+.missing-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+}
+.missing-grid > div {
+  border-top: 1px solid var(--line);
+  padding-top: 1.7rem;
+}
+#not-found :is(h1, h2) {
+  font-size: clamp(2rem, 3.6vw, 3.4rem);
+  line-height: 1.35;
+  margin: 0 0 0.8rem;
+}
+#not-found h1 {
+  letter-spacing: -0.045em;
+}
+.missing-grid .action {
+  width: fit-content;
+  margin-top: 1.6rem;
+}
+@media (max-width: 740px) {
+  .missing-grid {
+    grid-template-columns: 1fr;
+    gap: 2.4rem;
+  }
+}

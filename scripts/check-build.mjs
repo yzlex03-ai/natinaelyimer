@@ -54,6 +54,17 @@ for (const file of ['index.html', 'am/index.html']) {
   }
   console.log('Verified ' + file + ' with ' + ids.length + ' unique IDs');
 }
+const missing = readFileSync(join(root, '404.html'), 'utf8');
+assert.equal((missing.match(/<h1\b/g) ?? []).length, 1);
+assert.match(missing, /name="robots" content="noindex"/);
+assert.doesNotMatch(missing, /rel="canonical"/);
+assert.ok(missing.includes('href="/"') && missing.includes('href="/am/"'));
+for (const [, href] of missing.matchAll(/\b(?:href|src)="([^"]+)"/gi)) {
+  if (href.startsWith('#')) assert.ok(missing.includes('id="' + href.slice(1) + '"'), href);
+  // Relative paths would break on nested unknown addresses.
+  else assert.ok(href.startsWith('/') && existsSync(join(root, href)), href);
+}
+console.log('Verified 404.html');
 for (const file of readdirSync(root, { recursive: true })) {
   const path = file.replaceAll('\\', '/');
   assert.doesNotMatch(
